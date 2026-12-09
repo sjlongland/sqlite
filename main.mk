@@ -1117,6 +1117,24 @@ lemon$(B.exe): $(MAKE_SANITY_CHECK) $(TOP)/tool/lemon.c $(TOP)/tool/lempar.c
 	$(B.cc) -o $@ $(TOP)/tool/lemon.c
 	cp $(TOP)/tool/lempar.c .
 
+# Rules to generate a manifest
+# For now, this assumes a POSIX-ish environment, sorry Windows users.
+.PHONY: manifest
+manifest: ./src-verify$(B.exe)
+	-rm -f $(TOP)/manifest $(TOP)/manifest.uuid $(TOP)/manifest.uuid
+	( cd $(TOP) && git log -1 --pretty=format:"C %s%nD %aI%nA %an <%ae>%nH %H" ) \
+		> $(TOP)/manifest
+	( cd $(TOP) && git ls-files ) \
+		| while read f; do ./src-verify$(B.exe) --sha3 "$(TOP)/$$f"; done \
+		| sed -e 's:^\([0-9a-f]\+\)  $(TOP)/\(.*\)$$:F \2 \1:' \
+		>> $(TOP)/manifest
+	./src-verify$(B.exe) --sha3 $(TOP)/manifest | cut -f 1 -d' ' \
+		> $(TOP)/manifest.uuid
+	printf "branch %s\ntag %s\n" \
+		$$( cd $(TOP) ; git branch --show-current ) \
+		$$( cd $(TOP) ; git describe ) \
+		> $(TOP)/manifest.tags
+
 # Rules to build the program that generates the source-id
 #
 mksourceid$(B.exe): $(MAKE_SANITY_CHECK) $(TOP)/tool/mksourceid.c
