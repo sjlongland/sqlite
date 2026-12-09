@@ -267,7 +267,7 @@ switch -nocase -glob -- $tcl_platform(os) {
     set TRG(run)         run.sh
     set TRG(runcmd)      "bash run.sh"
   }
-  *openbsd* {
+  *openbsd* - *NetBSD* {
     set TRG(platform)    linux
     set TRG(make)        make.sh
     set TRG(makecmd)     "sh make.sh"
