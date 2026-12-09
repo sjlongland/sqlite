@@ -1,0 +1,9 @@
+# Ignore manifest files generated for Fossil compatibility
+/manifest
+/manifest.tags
+/manifest.uuid
+
+# Ignore vi swapfiles and backups
+*.swp
+.*.swp
+*~
