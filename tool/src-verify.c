@@ -827,7 +827,7 @@ int main(int argc, char **argv){
       continue;
     }
     if( z[1]=='-' && z[2]!=0 ) z++;
-    if( strcmp(argv[1],"-sha1")==0 ){
+    if( strcmp(z,"-sha1")==0 ){
       /* For testing purposes, if the first argument is --sha1, then simply
       ** compute and print the SHA1 checksum of all subsequent arguments. */
       for(i++; i<argc; i++){
@@ -836,7 +836,7 @@ int main(int argc, char **argv){
       }
       return 0;
     }
-    if( strcmp(argv[1], "-sha3")==0 ){
+    if( strcmp(z, "-sha3")==0 ){
       /* For testing purposes, if the first argument is --sha3, then simply
       ** compute and print the SHA3-256 checksum of all subsequent arguments. */
       for(i++; i<argc; i++){
